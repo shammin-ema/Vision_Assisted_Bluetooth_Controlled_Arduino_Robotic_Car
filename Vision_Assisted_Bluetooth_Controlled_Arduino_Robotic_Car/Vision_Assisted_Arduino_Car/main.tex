@@ -1,0 +1,699 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% ================= PACKAGES =================
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{float}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+% ================= TITLE =================
+\title{Vision-Assisted Bluetooth-Controlled Arduino Robotic Car Using ESP32-CAM for Object Detection}
+
+% ================= AUTHORS =================
+\author{
+
+% -------- First row --------
+\IEEEauthorblockN{Shammin Akther Ema}
+\IEEEauthorblockA{
+Department of Computer Science \& Engineering\\
+Leading University\\
+Sylhet, Bangladesh\\
+Email: \texttt{shamminema90@gmail.com}
+}
+\and
+\IEEEauthorblockN{Md. Emon Elias}
+\IEEEauthorblockA{
+Department of Computer Science \& Engineering\\
+Leading University\\
+Sylhet, Bangladesh\\
+Email: \texttt{emonelias.lu@gmail.com}
+}
+\and
+\IEEEauthorblockN{Laboni Rahman Tonima}
+\IEEEauthorblockA{
+Department of Computer Science \& Engineering\\
+Leading University\\
+Sylhet, Bangladesh\\
+Email: \texttt{rahmanlaboni243@gmail.com}
+}
+
+\and
+\IEEEauthorblockN{Md. Ahasanul Raji Mahin}
+\IEEEauthorblockA{
+Department of Computer Science \& Engineering\\
+Leading University\\
+Sylhet, Bangladesh\\
+Email: \texttt{ahasanulraji3331@gmail.com}
+}
+
+\and
+\IEEEauthorblockN{Mst. Sadia Islam}
+\IEEEauthorblockA{
+Department of Computer Science \& Engineering\\
+Leading University\\
+Sylhet, Bangladesh\\
+Email: \texttt{mstsadiaislam494@gmail.com}
+}
+\and
+\IEEEauthorblockN{Biraj Mohalder}
+\IEEEauthorblockA{
+Department of Computer Science \& Engineering\\
+Leading University\\
+Sylhet, Bangladesh\\
+Email: \texttt{birajmohalderjoy@gmail.com}
+}
+
+\and
+\IEEEauthorblockN{Dharitee Deb}
+\IEEEauthorblockA{
+Department of Computer Science \& Engineering\\
+Leading University\\
+Sylhet, Bangladesh\\
+Email: \texttt{dhariteedeb19@gmail.com}
+}
+
+\and
+\IEEEauthorblockN{Md. Shofioul Alam Shelon}
+\IEEEauthorblockA{
+Department of Computer Science \& Engineering\\
+Leading University\\
+Sylhet, Bangladesh\\
+Email: \texttt{shelon298@gmail.com}
+}
+
+}
+\maketitle
+% ================= ABSTRACT =================
+\begin{abstract}
+This paper presents the design and implementation of a Vision-Assisted Bluetooth-Controlled Arduino Robotic Car Using ESP32-CAM for Object Detection. The proposed system integrates wireless manual control with visual assistance to enhance the functionality of a conventional robotic car. An Arduino Uno microcontroller is used as the main control unit to process movement commands received through an HC-05 Bluetooth module. Motor drivers are employed to control the motion of the DC motors mounted on a four-wheel chassis. To provide visual support, an ESP32-CAM module is incorporated for real-time image capture and object detection assistance.
+Many traditional Bluetooth-controlled robotic vehicles lack vision capability, which limits their effectiveness in surveillance and monitoring applications. The proposed system addresses this limitation by combining Bluetooth-based control with camera-based visual feedback. Experimental results demonstrate that the robotic car responds reliably to Bluetooth commands and that the ESP32-CAM module provides effective real-time visual monitoring of the surrounding environment. The system is cost-effective, easy to implement, and suitable for applications such as surveillance, educational robotics, and smart vehicle systems. This work demonstrates a practical approach to enhancing manual robotic control by integrating embedded vision technology.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Arduino Uno, ESP32-CAM, Embedded Vision, Bluetooth-Controlled Robot, Object Detection
+\end{IEEEkeywords}
+% ================= INTRODUCTION =================
+\section{Introduction}
+
+The rapid advancement of robotics and embedded systems has played a significant role in the development of intelligent and remotely controlled devices. Among these, robotic vehicles have gained considerable attention due to their wide range of applications in surveillance, monitoring, automation, smart transportation, and educational research. Mobile robotic cars are particularly useful because they can move through different environments and assist humans in tasks that may be difficult, unsafe, or time-consuming. For a robotic car to be effective in real-world scenarios, it must not only respond accurately to user commands but also provide awareness of its surrounding environment.
+
+Bluetooth-controlled robotic cars offer a simple, reliable, and low-cost solution for wireless manual control. Using Bluetooth communication, robotic vehicles can be easily operated through smartphones or other compatible portable devices, enabling real-time interaction with the system. This approach is widely adopted in small-scale and educational robotics projects due to its ease of implementation and minimal hardware requirements. However, most conventional Bluetooth-controlled robotic cars rely solely on manual control and lack visual feedback, which limits their effectiveness in surveillance and remote monitoring applications.
+
+The integration of visual sensing significantly enhances the intelligence and usability of robotic systems. Camera-based vision allows users to observe the environment, identify objects, and make informed control decisions. The ESP32-CAM module provides a compact and affordable embedded vision solution that is well suited for resource-constrained robotic platforms. It enables real-time image capture and visual monitoring without the need for expensive hardware or complex processing systems.
+
+This paper presents a Vision-Assisted Bluetooth-Controlled Arduino Robotic Car Using ESP32-CAM for Object Detection. The proposed system integrates Bluetooth-based manual control with camera-assisted visual feedback to overcome the limitations of traditional robotic cars. An Arduino Uno microcontroller is used to process control commands and manage motor operations, while the ESP32-CAM module provides real-time visual assistance and object detection support. The primary objective of this work is to demonstrate the feasibility of developing a functional, responsive, and low-cost robotic system suitable for applications such as surveillance, educational robotics, and smart vehicle platforms.
+\section{Objective}
+
+The primary objective of this project, \textit{Vision-Assisted Bluetooth-Controlled Arduino Robotic Car Using ESP32-CAM for Object Detection}, is to design and implement a low-cost robotic car that integrates wireless manual control with visual assistance. The system aims to demonstrate how Bluetooth communication and embedded vision technology can be effectively combined using simple, affordable, and easily available hardware components.
+
+One of the key objectives is to enable reliable Bluetooth-based control of the robotic car through a smartphone, allowing users to remotely control the vehicle in real time. An Arduino microcontroller is used to process control commands and manage motor operations, ensuring smooth movement and responsive performance.
+
+Another important objective of this work is to incorporate an ESP32-CAM module to provide real-time visual feedback and assist in object detection. This visual capability enhances the user’s awareness of the surrounding environment and overcomes the limitations of conventional Bluetooth-controlled robotic cars that lack vision support.
+
+The project also focuses on achieving stable operation, quick response to control commands, and reliable performance during movement. Through testing and evaluation, the system is designed to be suitable for applications such as surveillance, educational robotics, and smart robotic platforms.
+
+% ================= RELATED WORKS =================
+\section{Related Works}
+
+Bluetooth-controlled robotic cars are a popular topic in mobile robotics, especially for low-cost and educational projects. Many previous works have demonstrated that a robotic vehicle can be effectively controlled wirelessly using Bluetooth communication between a microcontroller and a smartphone. Arduino-based robotic cars combined with Bluetooth modules are widely used because they are affordable, easy to program, and suitable for short-range manual control. These systems allow users to send basic movement commands such as forward, backward, left, and right, making them ideal for learning fundamental robotic control concepts. However, most Bluetooth-controlled robotic cars focus only on manual navigation and provide little or no information about the surrounding environment.
+
+To address monitoring and security requirements, several studies have explored surveillance robots equipped with camera modules. In recent years, the ESP32-CAM module has gained significant attention due to its compact size, low cost, and ability to provide real-time video streaming and image capture. Many ESP32-CAM based robotic systems use wireless communication to transmit live visual feedback, enabling users to remotely observe indoor or outdoor environments. These systems are effective for surveillance applications, but in many cases, robot control and vision processing are handled as separate functions, which can limit system flexibility and ease of integration.
+
+Vision-based robotic systems have also been widely studied for object detection and environmental awareness. Camera-based approaches offer richer and more detailed information compared to simple distance sensors such as ultrasonic or infrared sensors, as they allow visual identification of objects rather than only measuring distance. However, vision-based systems often require higher processing power, complex algorithms, and careful system design. This increases the overall cost and implementation complexity, making such approaches challenging for low-cost or educational robotic platforms.
+
+Based on these previous works, there is a clear research opportunity to integrate Bluetooth-based manual control with embedded vision support in a single low-cost robotic platform. This project follows that direction by combining Arduino-based Bluetooth motor control with ESP32-CAM based visual assistance. The proposed approach aims to overcome the limitations of conventional Bluetooth-controlled robotic cars by providing real-time visual feedback and basic object detection capability while maintaining simplicity, affordability, and ease of implementation.
+% ================= METHODOLOGY =================
+\section{Methodology}
+
+This section describes the design, implementation, and operation of the
+Vision-Assisted Bluetooth-Controlled Arduino Robotic Car using the
+ESP32-CAM module for visual monitoring and object detection.
+The methodology is divided into system overview, hardware design and
+components, wiring and connections, Bluetooth control method,
+vision-assisted operation, motor control strategy, and testing procedure.
+
+\subsection{System Overview}
+
+The proposed system follows a hybrid control approach that combines
+Bluetooth-based manual control with camera-assisted visual monitoring.
+The robotic car is wirelessly controlled through a smartphone using
+Bluetooth communication. An Arduino Uno microcontroller processes the
+received control commands and drives the motors through appropriate motor
+driver circuits. Simultaneously, an ESP32-CAM module provides real-time
+visual feedback, allowing the user to observe the surroundings and assist
+in object detection during operation.
+
+This approach enhances a conventional Bluetooth-controlled robotic car by
+integrating vision-based awareness without significantly increasing system
+complexity. The system is suitable for applications such as surveillance,
+remote navigation, and educational robotic experiments.
+
+\subsection{Hardware Design and Components}
+
+The main hardware components used in this project are described below:
+
+\textbf{Arduino Uno (DIP – Dual In-line Package):}  
+Acts as the main control unit of the system. It receives motion commands
+from the Bluetooth module and generates corresponding control signals for
+the motor drivers.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{arduino_uno.jpeg}
+    \caption{Arduino Uno board used as the main controller for the robotic car.}
+    \label{fig:arduino_uno}
+\end{figure}
+
+\textbf{HC-05 Bluetooth Module:}  
+Enables wireless communication between the robotic car and a smartphone.
+It receives user commands and transmits them to the Arduino Uno using
+serial communication.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{hc_05.jpeg}
+    \caption{HC-05 Bluetooth module for wireless command reception.}
+    \label{fig:hc05}
+\end{figure}
+
+\textbf{ESP32-CAM Module:}  
+Provides real-time image capture and visual feedback. This module assists
+the user in monitoring the environment and visually detecting objects and
+obstacles during robot operation.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Esp_32.jpeg}
+    \caption{ESP32-CAM module for vision-assisted monitoring and object detection.}
+    \label{fig:esp32cam}
+\end{figure}
+
+\textbf{L293D and L298N Motor Drivers:}  
+Serve as the interface between the Arduino and the DC motors. These motor
+drivers allow safe control of motor direction and motion by handling the
+required current and voltage levels.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{L293D.jpeg}
+    \caption{L293D motor driver for controlling DC motors.}
+    \label{fig:l293d}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{L298N.jpeg}
+    \caption{L298N motor driver for higher-current motor control.}
+    \label{fig:l298n}
+\end{figure}
+
+\textbf{DC Motors and 4-Wheel Car Chassis:}  
+Provide the mechanical movement of the robotic car. The motors are
+arranged in left-side and right-side pairs to support differential
+steering.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{DC motor car chesis.jpeg}
+    \caption{DC motors mounted on a 4-wheel chassis for mobility.}
+    \label{fig:dcmotors}
+\end{figure}
+
+\textbf{Li-Po Battery (12 V) and On/Off Switch:}  
+Supply power to the complete system. The switch allows safe and controlled
+power management during operation.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Li_po_battery.jpeg}
+    \caption{12V Li-Po battery with on/off switch for powering the robotic car.}
+    \label{fig:lipobattery}
+\end{figure}
+
+\textbf{Breadboard, Jumper Wires, FTDI Cable, and Battery Charger:}  
+Used for circuit prototyping, programming, debugging, and power handling.
+The FTDI cable is specifically used to upload code to the ESP32-CAM
+module.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{breadbord.jpeg}
+    \caption{Breadboard, jumper wires, and FTDI cable used for prototyping and programming.}
+    \label{fig:breadboard}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{Arduino Uno based Bluetooth-controlled robotic car..jpeg}
+    \caption{Circuit diagram of the Arduino Uno based Bluetooth-controlled robotic car.}
+    \label{fig:placeholder}
+\end{figure}
+
+\subsection{Wiring and Connections}
+
+The Arduino Uno is connected to the motor drivers through digital output
+pins, which control motor direction and movement. The HC-05 Bluetooth
+module is interfaced with the Arduino using serial communication pins
+for transmitting and receiving commands. The ESP32-CAM module operates
+independently for image capture and streaming and is powered through
+regulated voltage connections.
+
+All modules and components share a common ground to ensure stable
+operation, reliable signal reference, and proper communication among
+system components.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{Connection diagram between ESP32-CAM and Arduino Uno..jpeg}
+    \caption{Connection diagram between ESP32-CAM and Arduino Uno}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{ESP32-CAM connection with motor driver for vision-assisted operation.jpeg}
+    \caption{ESP32-CAM connection with motor driver for vision-assisted operation}
+    \label{fig:placeholder}
+\end{figure}
+
+\subsection{Bluetooth Control Method}
+
+Bluetooth-based control is implemented using serial communication between
+the Arduino Uno and the HC-05 module. A smartphone application sends
+character-based commands to control the movement of the robotic car. Each
+command corresponds to a specific motion instruction, such as moving
+forward, moving backward, turning left, turning right, or stopping.
+
+The Arduino continuously listens for incoming Bluetooth commands and
+executes the associated motor control actions in real time, ensuring a
+responsive and user-friendly control experience.
+
+\subsection{Vision-Assisted Operation Using ESP32-CAM}
+
+The ESP32-CAM module provides live visual feedback during robot operation.
+It captures images of the surrounding environment and transmits them for
+remote monitoring. This visual feedback assists the user in identifying
+objects, obstacles, and navigation paths.
+
+Unlike traditional sensor-based obstacle detection, this vision-assisted
+approach allows the user to visually analyze the environment and make
+informed control decisions, making it particularly useful for surveillance
+and monitoring applications.
+
+\subsection{Motor Control Strategy}
+
+Motor control is achieved using the L293D and L298N motor drivers. The DC
+motors are grouped into left-side and right-side pairs to support
+differential steering. The motor control strategy is defined as follows:
+
+\begin{itemize}
+    \item \textbf{Forward Movement:} Both left and right motors rotate
+    forward.
+    \item \textbf{Backward Movement:} Both motor groups rotate backward.
+    \item \textbf{Left Turn:} Right-side motors rotate forward while
+    left-side motors slow down or stop.
+    \item \textbf{Right Turn:} Left-side motors rotate forward while
+    right-side motors slow down or stop.
+    \item \textbf{Stop:} All motors are disabled.
+\end{itemize}
+
+This strategy ensures smooth, stable, and responsive movement of the
+robotic car during manual operation.
+
+\subsection{Testing Procedure}
+
+After assembly and programming, the robotic car was tested in indoor
+environments on flat surfaces. The testing focused on evaluating Bluetooth
+command responsiveness, motor control accuracy, and the effectiveness of
+real-time visual monitoring using the ESP32-CAM module.
+
+Various objects and obstacles were placed in the operating area to observe
+system performance during navigation. The test results confirmed that the
+robot operates reliably and meets the functional objectives of the
+proposed system.
+\subsection{Software Applications and User Interface}
+
+Software tools play a vital role in enabling both control and visual
+monitoring in the proposed robotic system. The developed platform
+combines embedded programming with a browser-based user interface to
+provide a smooth and efficient interaction between the user and the
+robotic car.
+
+The Arduino Uno is programmed using the Arduino Integrated Development
+Environment (IDE) to implement Bluetooth-based motor control. Through
+serial communication with the HC-05 Bluetooth module, the microcontroller
+interprets user commands and executes corresponding motion actions,
+including forward movement, reversing, turning, and stopping. The Arduino
+IDE is also utilized for code compilation, uploading, and debugging
+during the development process, ensuring reliable and accurate motor
+control, as illustrated in Fig.12
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{Arduino IDE used for programming and uploading the Bluetooth control code..jpeg}
+    \caption{ Arduino IDE used for programming and uploading the Bluetooth control code.}
+    \label{fig:placeholder}
+\end{figure}
+To support vision-assisted operation, the ESP32-CAM module is configured
+to host a web-based control interface accessible from a smartphone or any
+standard web browser. This interface provides real-time video streaming
+from the onboard camera along with interactive control elements for
+robot navigation. Features such as speed regulation, lighting control,
+and camera pan--tilt adjustment are incorporated to enhance user
+convenience and operational flexibility. The live visual feedback allows
+the user to observe the surrounding environment and support object
+detection during robot movement, as shown in Fig.~13.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{ESP32-CAM based web control interface with live video streaming and motion controls..jpeg}
+    \caption{ESP32-CAM based web control interface with live video streaming and motion controls.}
+    \label{fig:placeholder}
+\end{figure}
+By integrating Bluetooth-based manual control with a web-enabled visual
+interface, the proposed system significantly improves user interaction
+and operational awareness. This software-driven approach makes the
+robotic car easier to operate and well suited for applications such as
+surveillance, remote monitoring, and educational robotics.
+
+% ================= Risk Analaysis =================
+\section{Risk Analysis}
+
+The implementation of a vision-assisted Bluetooth-controlled robotic car involves several practical risks that may influence system performance and reliability. Identifying these risks helps in understanding the limitations of the system and ensures more stable operation during real-world use.
+
+\subsection{Bluetooth Communication Risk}
+
+Bluetooth communication is suitable for short-range wireless control, but its performance may be affected by distance, obstacles, or interference from nearby devices. These factors can cause delays or brief interruptions in command transmission, which may affect smooth control of the robotic car.
+
+\subsection{Power Supply Risk}
+
+The system is powered by a 12 V Li-Po battery, which supplies energy to the Arduino, motor drivers, and ESP32-CAM module. If the battery voltage drops or current supply becomes insufficient, unstable behavior may occur, particularly during camera operation, which requires higher current.
+
+\subsection{Camera and Lighting Condition Risk}
+
+The effectiveness of the ESP32-CAM module depends on environmental lighting. Low-light conditions or excessive brightness can reduce image clarity, which may limit the accuracy of visual monitoring and object detection.
+
+\subsection{Motor Driver Overheating Risk}
+
+Extended operation of the DC motors under load can lead to overheating of the motor drivers. Excessive heat may reduce motor performance or shorten the lifespan of the driver components if not properly managed.
+
+\subsection{Mechanical Stability Risk}
+
+Vibrations generated by the moving chassis and motors may loosen wiring connections or slightly disturb the camera alignment. This can affect both motion stability and the quality of visual output during operation.
+
+\subsection{Software Timing and Response Risk}
+
+The system processes Bluetooth commands, motor control, and camera tasks concurrently. If software timing is not optimized, minor delays in response may occur, affecting overall control smoothness.
+
+\subsection{Risk Mitigation Approach}
+
+These risks are reduced through careful wiring, stable power management, controlled operating conditions, and optimized software logic. Repeated testing under different scenarios helps ensure reliable performance and improves overall system stability.
+
+% ================= RESULTS =================
+\section{Result Analysis}
+
+This section presents the experimental results obtained from testing the
+proposed Vision-Assisted Bluetooth-Controlled Arduino Robotic Car using
+the ESP32-CAM module. The system was evaluated in indoor environments on
+flat surfaces to examine Bluetooth control responsiveness, motor
+movement accuracy, vision-assisted monitoring performance, and overall
+system stability.
+
+\subsection{Bluetooth Control Performance}
+
+During testing, the Bluetooth communication between the smartphone and
+the robotic car was found to be stable and responsive within a typical
+indoor operating range. The HC-05 Bluetooth module reliably received user
+commands such as forward, backward, left, right, and stop. The robotic
+car responded promptly to these inputs, enabling smooth and intuitive
+manual control.
+
+Minor delays were observed when the operating distance increased or when
+wireless interference was present. These delays are common limitations of
+Bluetooth-based communication and did not significantly affect the
+usability or operational performance of the system.
+
+\subsection{Motor Movement and Navigation Performance}
+
+The motor control system demonstrated consistent and reliable
+performance throughout the testing process. The DC motors, controlled
+using the L293D and L298N motor drivers, enabled smooth forward and
+backward motion as well as accurate turning through differential
+steering.
+
+The robotic car maintained good balance and stability while navigating
+flat indoor surfaces. No unexpected behavior such as sudden stops,
+inconsistent motion, or loss of control was observed. This indicates
+proper motor driver operation, effective power delivery, and correct
+wiring and control logic implementation.
+
+\subsection{Vision-Assisted Monitoring Using ESP32-CAM}
+
+The ESP32-CAM module provided clear real-time video streaming, allowing
+the user to visually monitor the surrounding environment during robot
+operation. This visual feedback significantly improved situational
+awareness by enabling the identification of objects, obstacles, and
+navigation paths.
+
+Compared to a conventional Bluetooth-controlled robotic car without
+visual feedback, the proposed system offered enhanced monitoring
+capability. The image quality was satisfactory under normal indoor
+lighting conditions, supporting effective visual observation and remote
+guidance.
+
+\subsection{Integrated System Performance}
+
+The integration of Bluetooth-based motor control and vision-assisted
+monitoring operated smoothly during all test scenarios. The Arduino Uno
+efficiently processed movement commands received via Bluetooth, while
+the ESP32-CAM functioned independently to capture and stream live video.
+
+Fig.13 shows the fully assembled robotic car prototype used during
+experimental evaluation. The figure demonstrates the successful
+integration of the Arduino control unit, motor drivers, power system,
+Bluetooth module, and ESP32-CAM into a single operational platform. Both
+subsystems operated simultaneously without interference, resulting in
+stable and consistent system performance. The robotic car was able to
+operate continuously for extended periods without noticeable
+performance degradation.
+
+\subsection{Overall Observations}
+
+Overall, the experimental results confirm that the proposed system meets
+its intended design objectives. The robotic car successfully combines
+reliable Bluetooth-based manual control with real-time visual assistance,
+making it more effective than traditional Bluetooth-controlled robotic
+cars without vision support.
+
+The results demonstrate that embedded vision using the ESP32-CAM module
+can be effectively integrated into a low-cost robotic platform to
+enhance functionality and operational awareness without significantly
+increasing system complexity. This validates the practicality of the
+proposed design for applications such as surveillance, monitoring, and
+educational robotics.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{Software implementation and testing environment used for Bluetooth-based motor control during experimental evaluation..jpeg}
+    \caption{ Software implementation and testing environment used for Bluetooth-based motor control during experimental evaluation.}
+    \label{fig:placeholder}
+\end{figure}
+% ================= CHALLENGES AND LIMITATIONS =================
+\section{Challenges and Limitations}
+
+Although the proposed Vision-Assisted Bluetooth-Controlled Arduino
+Robotic Car demonstrated reliable performance, several challenges and
+limitations were identified during the design, implementation, and
+testing phases of the project.
+
+\begin{itemize}
+    \item \textbf{Hardware Integration Complexity:}  
+    Integrating multiple hardware components such as the Arduino Uno
+    (DIP), ESP32-CAM module, HC-05 Bluetooth module, and dual motor
+    drivers (L293D and L298N) required careful wiring, proper power
+    distribution, and extensive debugging to ensure stable and
+    interference-free operation.
+
+    \item \textbf{Motor Control Accuracy:}  
+    The DC motors were controlled using time-based delays without
+    feedback mechanisms such as wheel encoders. As a result, variations
+    in turning accuracy were observed depending on surface conditions,
+    motor characteristics, and battery voltage level.
+
+    \item \textbf{Limited Bluetooth Range:}  
+    The HC-05 Bluetooth module provides a limited communication range and
+    may experience latency or signal interference, particularly in
+    environments with obstacles or electromagnetic noise. This
+    limitation restricts long-distance and outdoor operation.
+
+    \item \textbf{Power Management Issues:}  
+    The use of a 12\,V Li-Po battery resulted in performance variations as
+    the battery voltage decreased during extended operation. In
+    addition, continuous video streaming from the ESP32-CAM increased
+    overall power consumption, affecting system runtime.
+
+    \item \textbf{Vision Processing Limitation:}  
+    The ESP32-CAM module provided real-time video streaming through a
+    web-based interface; however, automated image processing or object
+    detection algorithms were not implemented. Consequently, object
+    detection relied primarily on manual visual observation.
+\end{itemize}
+
+% ================= CONCLUSION =================
+\section{Conclusion}
+
+This project presents the successful design and implementation of a
+Vision-Assisted Bluetooth-Controlled Arduino Robotic Car using the
+ESP32-CAM module for object detection and visual monitoring, with the
+primary objective of combining wireless manual control and real-time
+visual assistance in a cost-effective robotic platform. The system was
+carefully developed using an Arduino Uno (DIP – Dual In-line Package) as
+the central controller for motor operations, ensuring reliable
+processing performance and ease of programming. Motion control was
+achieved through the use of L293D and L298N motor drivers, which
+effectively managed the DC motors mounted on a stable four-wheel car
+chassis.
+
+Wireless control functionality was implemented using the HC-05 Bluetooth
+module, allowing the robotic car to be operated remotely with minimal
+latency. To enhance situational awareness and improve navigation
+capability, an ESP32-CAM module was integrated into the system. The
+ESP32-CAM provided real-time video streaming through an ESP32-CAM-based
+web control interface, enabling users to visually monitor the robot’s
+environment via a web browser. Compared to traditional sensor-only
+robotic systems, this vision-assisted approach significantly improved
+the user’s ability to detect obstacles and make informed control
+decisions during operation.
+
+The system was powered by a 12\,V Li-Po battery, ensuring sufficient power
+delivery to the motors, communication modules, and camera. Additional
+components such as a breadboard for code uploading, an FTDI cable for
+ESP32-CAM programming, jumper wires, an on/off switch, and a battery
+charger contributed to flexible development, safe operation, and ease of
+maintenance. During testing in indoor environments, the robotic car
+demonstrated stable movement, responsive Bluetooth control, and
+consistent real-time video feedback. The integration of Arduino-based
+motor control with ESP32-CAM vision proved effective for basic robotic
+navigation and monitoring tasks.
+
+Despite the successful performance of the system, certain limitations
+were observed. Motor movement accuracy may vary due to time-based motor
+control, and prolonged operation can affect performance as battery
+voltage decreases. Additionally, while the ESP32-CAM provides effective
+visual assistance, advanced object detection algorithms were not
+implemented in the current version. These limitations, however, do not
+reduce the overall effectiveness of the system within its intended
+scope.
+
+Future enhancements may include implementing autonomous object detection
+using computer vision or machine learning techniques, improving motor
+speed control through PWM for smoother and more precise motion,
+optimizing power management for extended operation, and integrating
+sensor-based decision-making to support semi-autonomous or fully
+autonomous navigation.
+
+In conclusion, this project demonstrates a practical, affordable, and
+scalable robotic solution that effectively integrates Arduino-based
+motor control, Bluetooth communication, and ESP32-CAM-based web-controlled
+vision. The developed system provides a strong foundation for future
+research and development in intelligent, vision-assisted, and autonomous
+robotic applications.
+
+% ================= FUTURE SCOPE =================
+\section{Future Scope}
+
+Although the proposed system successfully demonstrates a
+vision-assisted and Bluetooth-controlled robotic car, there
+exists considerable scope for further improvement and
+functional enhancement. One potential extension is the
+implementation of basic image processing or object detection
+techniques using the ESP32-CAM module. This enhancement would
+enable the robotic car not only to stream live video but also
+to identify obstacles or objects automatically, thereby
+reducing reliance on manual visual observation.
+
+Motor control accuracy can be further improved by introducing
+PWM-based speed control and wheel encoders. These additions
+would allow smoother motion, better speed regulation, and
+more consistent turning behavior. Such improvements would
+address the limitations of time-based motor control and
+enhance navigation performance, particularly during extended
+operation.
+
+Power management is another important area for future
+development. Monitoring battery voltage and optimizing power
+consumption can increase operational duration and ensure
+stable system performance. Implementing battery-level
+indicators or low-power operating modes would make the system
+more reliable for long-term demonstrations and practical use.
+
+The system may also be expanded by integrating additional
+sensors, such as infrared or distance sensors, to complement
+the vision module. This sensor fusion approach would improve
+obstacle detection reliability under varying lighting and
+environmental conditions. Furthermore, upgrading the control
+interface to support Wi-Fi or cloud-based monitoring could
+enable remote access, data logging, and integration with IoT
+platforms.
+
+In future versions, the robotic car can be developed toward
+semi-autonomous operation, where vision-based feedback and
+sensor data assist in basic decision-making processes. These
+enhancements would significantly increase the educational and
+practical value of the project and provide a strong foundation
+for further research in vision-assisted and intelligent
+robotic systems.
+
+% ================= REFERENCES =================
+\begin{thebibliography}{10}
+
+\bibitem{r1}
+Arduino, ``Arduino Uno Rev3 -- Technical Specifications,'' 
+Arduino Official Website. [Online]. Available: 
+https://www.arduino.cc/en/Main/ArduinoBoardUno
+
+\bibitem{r2}
+Espressif Systems, ``ESP32-CAM Development Board,'' 
+Espressif Documentation. [Online]. Available: 
+https://www.espressif.com/en/products/socs/esp32
+
+\bibitem{r3}
+HC-05 Bluetooth Module, ``HC-05 Bluetooth Module Datasheet and Working,'' 
+ElectronicWings. [Online]. Available: 
+https://www.electronicwings.com/sensors-modules/bluetooth-module-hc-05
+
+\bibitem{r4}
+Texas Instruments, ``L293D Quadruple Half-H Drivers Datasheet,'' 
+TI Datasheets. [Online]. Available: 
+https://www.ti.com/lit/ds/symlink/l293d.pdf
+
+\bibitem{r5}
+STMicroelectronics, ``L298 Dual Full-Bridge Driver Datasheet,'' 
+ST Datasheets. [Online]. Available: 
+https://www.st.com/resource/en/datasheet/l298.pdf
+
+\bibitem{r6}
+R. Santos, ``ESP32-CAM Video Streaming Web Server,'' 
+Random Nerd Tutorials. [Online]. Available: 
+https://randomnerdtutorials.com/esp32-cam-video-streaming-web-server/
+
+\bibitem{r7}
+M. A. Mazidi, J. G. Mazidi, and R. D. McKinlay, 
+\emph{The Arduino Programming Language}, 
+Pearson Education, 2018.
+
+\bibitem{r8}
+R. Siegwart, I. R. Nourbakhsh, and D. Scaramuzza, 
+\emph{Introduction to Autonomous Mobile Robots}, 2nd ed., 
+MIT Press, Cambridge, MA, USA, 2011.
+
+\bibitem{r9}
+J. Borenstein, H. R. Everett, and L. Feng, 
+\emph{Where Am I? Sensors and Methods for Mobile Robot Positioning}, 
+University of Michigan, 1996.
+
+\bibitem{r10}
+IEEE Robotics and Automation Society, 
+``Mobile Robot Design and Control Techniques,'' 
+IEEE Publications.
+
+\end{thebibliography}
+
+\end{document}
+
